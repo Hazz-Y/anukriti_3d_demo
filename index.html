@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anukriti3D – Medical Device Digital Twin Viewer</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Import Map for Three.js -->
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+                "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+            }
+        }
+    </script>
+</head>
+
+<body>
+
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="logo-container">
+                    <img src="images/anukriti-3d-removebg-preview.png" alt="Anukriti3D Logo" class="logo-img">
+                </div>
+                <!-- <h1>Anukriti3D</h1> removed text as requested, focusing on logo -->
+            </div>
+
+            <div class="menu-label">Select Device</div>
+            <nav class="device-menu">
+                <button class="device-btn active" data-device="ventilator">
+                    <span class="indicator"></span>
+                    Ventilator
+                </button>
+                <button class="device-btn" data-device="ecg">
+                    <span class="indicator"></span>
+                    ECG Monitor
+                </button>
+                <button class="device-btn" data-device="dialysis">
+                    <span class="indicator"></span>
+                    Dialysis Machine
+                </button>
+                <button class="device-btn" data-device="infusion">
+                    <span class="indicator"></span>
+                    Infusion Pump
+                </button>
+                <button class="device-btn" data-device="mri">
+                    <span class="indicator"></span>
+                    MRI Scanner
+                </button>
+                <button class="device-btn" data-device="defib">
+                    <span class="indicator"></span>
+                    Defibrillator
+                </button>
+            </nav>
+
+            <div class="status-panel">
+                <div class="status-item">
+                    <span class="label">System Status</span>
+                    <span class="value online">● Online</span>
+                </div>
+                <div class="status-item">
+                    <span class="label">Data Stream</span>
+                    <span class="value">Active</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="top-header">
+                <div class="header-text">
+                    <h2>Medical Device Digital Twin Viewer</h2>
+                    <p class="subtitle">Anukriti AI Ecosystem</p>
+                </div>
+                <div class="header-controls">
+                    <button id="reset-view-btn" class="secondary-btn">Reset View</button>
+                    <button class="primary-btn">Analyze Data</button>
+                </div>
+            </header>
+
+            <!-- Viewer Area -->
+            <div class="viewer-layout">
+                <!-- 3D Canvas Container -->
+                <div id="canvas-container" class="canvas-wrapper">
+                    <div class="loading-overlay" id="loader">
+                        <div class="spinner"></div>
+                        <p>Loading Digital Twin...</p>
+                    </div>
+                </div>
+
+                <!-- Info Panel -->
+                <aside class="info-panel">
+                    <div class="panel-header">
+                        <h3>Device Specifications</h3>
+                    </div>
+
+                    <div id="device-info-content">
+                        <!-- Content injected by JS -->
+                        <div class="info-card">
+                            <h4 id="info-name">Select a Device</h4>
+                            <div class="badge" id="info-class">System</div>
+                        </div>
+
+                        <div class="specs-list">
+                            <div class="spec-item">
+                                <span class="spec-label">Model ID</span>
+                                <span class="spec-value" id="info-model">-</span>
+                            </div>
+                            <div class="spec-item">
+                                <span class="spec-label">Status</span>
+                                <span class="spec-value text-green" id="info-status">-</span>
+                            </div>
+                        </div>
+
+                        <div class="subsystems-section">
+                            <h4>Subsystems</h4>
+                            <ul class="subsystem-list" id="info-subsystems">
+                                <!-- List items injected here -->
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="panel-footer">
+                        <button id="btn-telemetry" class="action-btn full-width">View Telemetry</button>
+                        <button id="btn-maintenance" class="action-btn full-width outline">Maintenance Log</button>
+                    </div>
+                </aside>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modals / Overlays -->
+    <div id="modal-backdrop" class="modal-backdrop">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modal-title">Title</h3>
+                <button id="modal-close" class="close-btn">&times;</button>
+            </div>
+            <div id="modal-body" class="modal-body">
+                <!-- Content injected dynamically -->
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="app.js"></script>
+</body>
+
+</html>
